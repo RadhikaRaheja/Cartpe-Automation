@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post queue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="headline">
+    <h1><span id="leftCount">0</span> left to post</h1>
+    <p id="subline" class="muted"></p>
+    <div class="bar" role="progressbar" aria-label="Share posted" aria-valuemin="0" aria-valuemax="100"><i id="barFill"></i></div>
+  </div>
+  <div class="top-actions">
+    <button id="nextBtn" class="btn primary">Post next</button>
+    <button id="settingsBtn" class="btn">Settings</button>
+  </div>
+</header>
+
+<section class="controls">
+  <div class="seg" id="statusSeg" role="tablist" aria-label="Status">
+    <button data-s="pending" class="on">Pending</button>
+    <button data-s="posted">Posted</button>
+    <button data-s="all">All</button>
+  </div>
+  <input id="q" type="search" placeholder="Search title" aria-label="Search title">
+  <div id="chips" class="chips" aria-label="Stores"></div>
+</section>
+
+<main id="grid" class="grid"></main>
+<p id="empty" class="empty" hidden></p>
+
+<dialog id="postDlg">
+  <form method="dialog" class="dlg-head"><strong id="pdTitle"></strong><button class="x" aria-label="Close">×</button></form>
+  <div class="post-body">
+    <img id="pdImg" alt="">
+    <div class="post-side">
+      <label for="pdMsg">Message</label>
+      <textarea id="pdMsg" rows="7"></textarea>
+      <p class="muted small">Opens WhatsApp with this text. Choose your community group there and tap send yourself.</p>
+      <div class="row">
+        <button id="pdCopy" class="btn">Copy message</button>
+        <a id="pdWa" class="btn primary" target="_blank" rel="noopener">Open WhatsApp</a>
+      </div>
+      <div class="row">
+        <button id="pdDone" class="btn ok">Mark posted</button>
+        <button id="pdDoneNext" class="btn ok">Mark posted &amp; next</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="setDlg">
+  <form method="dialog" class="dlg-head"><strong>Settings</strong><button class="x" aria-label="Close">×</button></form>
+  <div class="set-body">
+    <label for="tpl">Message template</label>
+    <textarea id="tpl" rows="5"></textarea>
+    <p class="muted small">Use {title}, {price}, {mrp}, {store}, {url}. A line is dropped if its value is empty.</p>
+    <button id="tplSave" class="btn">Save template</button>
+
+    <hr>
+    <label for="manual">Add product links by hand</label>
+    <textarea id="manual" rows="3" placeholder="One link per line"></textarea>
+    <button id="manualAdd" class="btn">Add to queue</button>
+
+    <hr>
+    <label>Posting progress</label>
+    <p class="muted small">Progress is saved in this browser. Export a backup to move it to another device.</p>
+    <div class="row">
+      <button id="exp" class="btn">Export</button>
+      <label class="btn file">Import<input id="imp" type="file" accept="application/json" hidden></label>
+      <button id="reset" class="btn danger">Clear all</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
